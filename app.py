@@ -88,18 +88,17 @@ def generate_plot(df: pd.DataFrame) -> io.BytesIO | None:
         return None
 
     sns.set_theme(style="darkgrid")
-    fig, ax = plt.subplots(figsize=(12, 6))
-    
-    sns.lineplot(data=df, x="timestamp", y="temperature_c", ax=ax, color="#FF6B35", linewidth=2)
-    
+    fig, ax = plt.subplots(figsize=(14, 6))
+
+    sns.lineplot(data=df, x="timestamp", y="temperature_c", ax=ax, color="#FF6B35",marker="o", markersize=1, linew>
+
     ax.set_title(f"Local Temperature Tracking ({LAT}, {LON})")
     ax.set_ylabel("Temperature (°C)")
 
-    # days 
-    # _______________________
+    # days
     ax.xaxis.set_major_formatter(mdates.DateFormatter('%b %d\n%H:%M'))
     ax.xaxis.set_major_locator(mdates.HourLocator(interval=4)) # labels every 4 hours
-    # ______________________
+
     fig.autofmt_xdate()
     
     buf = io.BytesIO()
